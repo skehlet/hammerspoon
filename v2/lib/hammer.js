@@ -1,6 +1,8 @@
 // The Hammer key
 // Install com.stevekehlet.RemapCapsLockToF20.plist (see the top-level README) to map Caps Lock to F20.
 
+const physicalKey = require('./physicalKey')
+
 const HAMMER_KEY = 'f20'
 
 // require() only evaluates a file once.
@@ -14,8 +16,9 @@ const hammer = {
     /** @type {Array<() => void>} */
     onUpOnceCallbacks: [],
 
+    // Keys are physical US-ANSI positions, not layout characters (see physicalKey.js).
     bind(mods, key, fn) {
-        modal.bind(mods, key, fn)
+        modal.bind(mods, physicalKey(key), fn)
     },
 
     onUpOnce(fn) {

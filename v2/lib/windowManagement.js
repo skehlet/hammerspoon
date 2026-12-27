@@ -1,5 +1,10 @@
 const windowManagement = {}
 
+// Move windows instantly, like the v1 config. Since 1.0.0-beta.6, frame changes animate over 0.2
+// seconds by default, and `frame` reads as the target while animating, which would also defeat the
+// "is it in place yet?" check in openNewWindowCenteredHalfWidthOnCurrentScreen().
+hs.window.animationDuration = 0
+
 // cb(frame, screenFrame) returns the new [x, y, w, h] for the focused window.
 function move(cb) {
     const win = hs.window.focusedWindow()

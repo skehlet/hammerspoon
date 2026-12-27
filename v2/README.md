@@ -1,6 +1,6 @@
-# Hammerspoon 2 port (beta)
+# Hammerspoon 2 port
 
-A port of the v1 config in the repo root to [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2), which is a JavaScript rewrite, now in beta (1.0.0). Same features, same files: `lib/` and `include/` mirror their v1 counterparts.
+A port of the v1 config in the repo root to [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2), which is a JavaScript rewrite. Requires 2.0.0 or later. Same features, same files: `lib/` and `include/` mirror their v1 counterparts.
 
 ## Setup
 
@@ -17,12 +17,13 @@ To go back to v1, quit Hammerspoon 2 and launch Hammerspoon.
 * **Event taps:** return `hs.eventtap.consume` to discard an event and `hs.eventtap.emit` to pass it on. This is inverted from v1's `return true -- discard`.
 * **Includes are listed explicitly** in `init.js`, not discovered from `include/`. A failing include is logged and skipped.
 * **Secure Input:** `macosSanityChecks.js` also names the app holding Secure Input, via `hs.eventtap.secureInputPID()` (Hammerspoon 2 0.0.15+).
-* **Moving windows between screens** (`hammer`+`cmd`+`left`/`right`) is reimplemented, since `moveOneScreenWest/East` are gone. (Spaces support arrived in 1.0.0-beta.1, on `HSScreen`, `HSWindow` and `HSSpace`, but there is still no move-to-adjacent-screen helper.)
-* **Not ported:** `hs.window.animationDuration` (doesn't exist in v2) and `lib/screen.lua` (the includes call `hs.power` directly).
+* **Moving windows between screens** (`hammer`+`cmd`+`left`/`right`) is reimplemented, since `moveOneScreenWest/East` are gone. (`HSWindow.moveToScreen()`, added in 1.0.0-beta.9, could now replace most of it.)
+* **Window animation:** `hs.window.animationDuration` arrived in 1.0.0-beta.6, defaulting to 0.2 seconds. `lib/windowManagement.js` sets it to 0, like v1's `hammerspoonSetup.lua`.
+* **Not ported:** `lib/screen.lua` (the includes call `hs.power` directly).
 
 ## Editor support
 
-`hammerspoon.d.ts` (currently for 1.0.0-beta.5, from the [Hammerspoon 2 docs](https://www.hammerspoon.org/2/1.0.0-beta.5/js/typescript-guide.html)), `globals.d.ts` (declares `require`, `module` and `__dirname`, which v2 provides but its `.d.ts` doesn't yet) and `jsconfig.json` give VS Code autocomplete and type checking for the plain-JS config, with no build step. When you update Hammerspoon 2, replace it with the matching version's file:
+`hammerspoon.d.ts` (currently for 2.0.1, from the [Hammerspoon 2 docs](https://www.hammerspoon.org/2/2.0.1/js/typescript-guide.html)), `globals.d.ts` (declares `require`, `module` and `__dirname`, which v2 provides but its `.d.ts` doesn't yet) and `jsconfig.json` give VS Code autocomplete and type checking for the plain-JS config, with no build step. When you update Hammerspoon 2, replace it with the matching version's file:
 
 ```bash
 curl -fL https://www.hammerspoon.org/2/<version>/hammerspoon.d.ts -o v2/hammerspoon.d.ts

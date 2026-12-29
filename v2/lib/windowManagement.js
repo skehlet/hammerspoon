@@ -55,19 +55,18 @@ windowManagement.moveEast = () => moveOneScreen(screen => screen.toEast())
 windowManagement.moveUp = () => move((f, sf) => [f.x, sf.y, f.w, sf.h / 2])
 windowManagement.moveDown = () => move((f, sf) => [f.x, sf.y + sf.h / 2, f.w, sf.h / 2])
 
-// openNewWindowFn() opens a window and returns it. Once the new window is in place and focused,
-// onConfirmed(newWindow) is called.
+// openNewWindowFn(onOpened) opens a window and calls onOpened(newWindow) once it exists, which may be
+// later. Once the new window is in place and focused, onConfirmed(newWindow) is called.
 windowManagement.openNewWindowCenteredHalfWidthOnCurrentScreen = (openNewWindowFn, onConfirmed) => {
+    // Capture the target screen before openNewWindowFn() can shift focus.
     const targetScreen = hs.screen.main()
     if (!targetScreen) return
     const targetScreenFrame = targetScreen.frame
-    const newWindow = openNewWindowFn()
-    if (!newWindow) return
 
     const MAX_TRIES = 8
     const INTERVAL = 0.1
 
-    function tryPosition(triesLeft) {
+    function tryPosition(newWindow, triesLeft) {
         if (!newWindow.isVisible) return
         const frame = newWindow.frame
         const [tx, ty, tw, th] = calculateHalfScreenCenteredFrame(frame, targetScreenFrame)
@@ -76,7 +75,7 @@ windowManagement.openNewWindowCenteredHalfWidthOnCurrentScreen = (openNewWindowF
         if (!inPlace) {
             newWindow.frame = new HSRect(tx, ty, tw, th)
             if (triesLeft > 1) {
-                hs.timer.doAfter(INTERVAL, () => tryPosition(triesLeft - 1))
+                hs.timer.doAfter(INTERVAL, () => tryPosition(newWindow, triesLeft - 1))
                 return
             }
             console.warn(`${newWindow.title}: frame still not in place after max retries`)
@@ -86,7 +85,7 @@ windowManagement.openNewWindowCenteredHalfWidthOnCurrentScreen = (openNewWindowF
         if (onConfirmed) onConfirmed(newWindow)
     }
 
-    tryPosition(MAX_TRIES)
+    openNewWindowFn(newWindow => tryPosition(newWindow, MAX_TRIES))
 }
 
 module.exports = windowManagement

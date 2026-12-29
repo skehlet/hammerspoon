@@ -19,6 +19,7 @@ To go back to v1, quit Hammerspoon 2 and launch Hammerspoon.
 * **Secure Input:** `macosSanityChecks.js` also names the app holding Secure Input, via `hs.eventtap.secureInputPID()` (Hammerspoon 2 0.0.15+).
 * **Moving windows between screens** (`hammer`+`cmd`+`left`/`right`) is reimplemented, since `moveOneScreenWest/East` are gone. (`HSWindow.moveToScreen()`, added in 1.0.0-beta.9, could now replace most of it.)
 * **Window animation:** `hs.window.animationDuration` arrived in 1.0.0-beta.6, defaulting to 0.2 seconds. `lib/windowManagement.js` sets it to 0, like v1's `hammerspoonSetup.lua`.
+* **Finding new windows:** since 1.0.0-beta.9, `allWindows` and `findWindow()` answer from a window list Hammerspoon keeps in the background, so a window opened a moment ago may not be there yet. `openBrowser.js` polls for it.
 * **Not ported:** `lib/screen.lua` (the includes call `hs.power` directly).
 
 ## Editor support

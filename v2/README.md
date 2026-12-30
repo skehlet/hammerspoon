@@ -20,6 +20,8 @@ To go back to v1, quit Hammerspoon 2 and launch Hammerspoon.
 * **Moving windows between screens** (`hammer`+`cmd`+`left`/`right`) is reimplemented, since `moveOneScreenWest/East` are gone. (`HSWindow.moveToScreen()`, added in 1.0.0-beta.9, could now replace most of it.)
 * **Window animation:** `hs.window.animationDuration` arrived in 1.0.0-beta.6, defaulting to 0.2 seconds. `lib/windowManagement.js` sets it to 0, like v1's `hammerspoonSetup.lua`.
 * **Finding new windows:** since 1.0.0-beta.9, `allWindows` and `findWindow()` answer from a window list Hammerspoon keeps in the background, so a window opened a moment ago may not be there yet. `openBrowser.js` polls for it.
+* **Browser profile:** `hammer`+`b`/`a`/`g` always open in one Brave profile, whichever was used last. `openBrowser.js` asks the running Brave directly, over the same local socket Brave's command line uses, which avoids the delay of starting a second Brave process. To change the profile, set `PROFILE_DIRECTORY` to the last part of "Profile Path" in `brave://version`. The socket protocol is internal to Chromium; if Brave can't be reached that way, an alert appears and the window opens in the last-used profile.
+* **Claude and Gemini** (`hammer`+`a`/`g`) open by URL, not from the Bookmarks menu.
 * **Not ported:** `lib/screen.lua` (the includes call `hs.power` directly).
 
 ## Editor support

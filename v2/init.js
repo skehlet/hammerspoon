@@ -15,6 +15,7 @@ const INCLUDES = [
     'msAppTweaks',
     'forcePaste',
     'screenShot',
+    'missionControl',
 ]
 
 // Each include exports the objects it creates. Since Hammerspoon 2 0.0.14, running objects (enabled

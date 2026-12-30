@@ -22,6 +22,7 @@ To go back to v1, quit Hammerspoon 2 and launch Hammerspoon.
 * **Finding new windows:** since 1.0.0-beta.9, `allWindows` and `findWindow()` answer from a window list Hammerspoon keeps in the background, so a window opened a moment ago may not be there yet. `openBrowser.js` polls for it.
 * **Browser profile:** `hammer`+`b`/`a`/`g` always open in one Brave profile, whichever was used last. `openBrowser.js` asks the running Brave directly, over the same local socket Brave's command line uses, which avoids the delay of starting a second Brave process. To change the profile, set `PROFILE_DIRECTORY` to the last part of "Profile Path" in `brave://version`. The socket protocol is internal to Chromium; if Brave can't be reached that way, an alert appears and the window opens in the last-used profile.
 * **Claude and Gemini** (`hammer`+`a`/`g`) open by URL, not from the Bookmarks menu.
+* **Mission Control (F3)** opens with the desktop previews already expanded (`missionControl.js`, new in v2). It moves the mouse to the top of the screen for a few hundredths of a second, because that's what macOS checks when deciding whether to expand them. This relies on undocumented macOS behavior (tested on 27.2.1), so check it after macOS updates.
 * **Not ported:** `lib/screen.lua` (the includes call `hs.power` directly).
 
 ## Editor support
